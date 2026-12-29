@@ -1,0 +1,131 @@
+{
+  "experiment": "f04_parallel_comparison",
+  "experiment_id": "c000be2f-ddcb-4fcf-87bc-348762dbd42e",
+  "recorded_at": "2026-12-29T15:03:10.525555+00:00",
+  "evidence_source": "synthetic_replay",
+  "model": "scripted_offline",
+  "memory_enabled": false,
+  "simulated_model_delay_seconds": 0.1,
+  "results": [
+    {
+      "strategy": "single_agent",
+      "case_id": "M001",
+      "architecture": "single_agent",
+      "expected_confirmed": true,
+      "confirmed": true,
+      "status": "completed",
+      "model_calls": 5,
+      "tool_reads": 4,
+      "cited_evidence_count": 4,
+      "elapsed_seconds": 0.5052540998440236,
+      "policy_reason": null,
+      "merge_issue": null,
+      "error_types": [],
+      "passed": true
+    },
+    {
+      "strategy": "sequential_multi_agent",
+      "case_id": "M001",
+      "architecture": "multi_agent",
+      "expected_confirmed": true,
+      "confirmed": true,
+      "status": "completed",
+      "model_calls": 6,
+      "tool_reads": 4,
+      "cited_evidence_count": 4,
+      "elapsed_seconds": 0.6064088998828083,
+      "policy_reason": null,
+      "merge_issue": null,
+      "error_types": [],
+      "passed": true
+    },
+    {
+      "strategy": "parallel_multi_agent",
+      "case_id": "M001",
+      "architecture": "multi_agent",
+      "expected_confirmed": true,
+      "confirmed": true,
+      "status": "completed",
+      "model_calls": 6,
+      "tool_reads": 4,
+      "cited_evidence_count": 4,
+      "elapsed_seconds": 0.30565640004351735,
+      "policy_reason": null,
+      "merge_issue": null,
+      "error_types": [],
+      "passed": true
+    },
+    {
+      "strategy": "parallel_multi_agent",
+      "case_id": "M002",
+      "architecture": "multi_agent",
+      "expected_confirmed": false,
+      "confirmed": false,
+      "status": "completed",
+      "model_calls": 6,
+      "tool_reads": 4,
+      "cited_evidence_count": 4,
+      "elapsed_seconds": 0.30489730020053685,
+      "policy_reason": "configuration_not_faulty",
+      "merge_issue": null,
+      "error_types": [],
+      "passed": true
+    },
+    {
+      "strategy": "sequential_multi_agent",
+      "case_id": "M002",
+      "architecture": "multi_agent",
+      "expected_confirmed": false,
+      "confirmed": false,
+      "status": "completed",
+      "model_calls": 6,
+      "tool_reads": 4,
+      "cited_evidence_count": 4,
+      "elapsed_seconds": 0.6086311999242753,
+      "policy_reason": "configuration_not_faulty",
+      "merge_issue": null,
+      "error_types": [],
+      "passed": true
+    },
+    {
+      "strategy": "single_agent",
+      "case_id": "M002",
+      "architecture": "single_agent",
+      "expected_confirmed": false,
+      "confirmed": false,
+      "status": "completed",
+      "model_calls": 5,
+      "tool_reads": 4,
+      "cited_evidence_count": 4,
+      "elapsed_seconds": 0.5082400999963284,
+      "policy_reason": "configuration_not_faulty",
+      "merge_issue": null,
+      "error_types": [],
+      "passed": true
+    }
+  ],
+  "summary": {
+    "single_agent": {
+      "total_cases": 2,
+      "passed": 2,
+      "mean_elapsed_seconds": 0.506747099920176,
+      "model_calls": 10,
+      "tool_reads": 8
+    },
+    "sequential_multi_agent": {
+      "total_cases": 2,
+      "passed": 2,
+      "mean_elapsed_seconds": 0.6075200499035418,
+      "model_calls": 12,
+      "tool_reads": 8
+    },
+    "parallel_multi_agent": {
+      "total_cases": 2,
+      "passed": 2,
+      "mean_elapsed_seconds": 0.3052768501220271,
+      "model_calls": 12,
+      "tool_reads": 8
+    }
+  },
+  "measured_parallel_speedup_vs_sequential": 1.99006262564849
+}

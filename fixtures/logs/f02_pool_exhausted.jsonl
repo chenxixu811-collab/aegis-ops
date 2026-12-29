@@ -1,0 +1,6 @@
+{"level":"INFO","service":"order-api","event":"request_completed"}
+{"level":"INFO","service":"order-api","event":"connection_acquired"}
+{"level":"WARNING","service":"order-api","event":"pool_wait_timeout"}
+{"level":"ERROR","service":"order-api","event":"connection_pool_exhausted"}
+{"level":"ERROR","service":"order-api","event":"request_failed"}
+{"level":"ERROR","service":"order-api","event":"connection_pool_exhausted"}

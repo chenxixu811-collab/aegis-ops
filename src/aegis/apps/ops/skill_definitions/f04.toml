@@ -1,0 +1,9 @@
+id = "f04"
+service = "order-api"
+
+required_tools = [
+    "read_order_config_history",
+    "read_order_config_metrics",
+    "read_connection_pool",
+    "analyze_service_logs",
+]

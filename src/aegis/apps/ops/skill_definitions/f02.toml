@@ -1,0 +1,9 @@
+id = "f02"
+service = "order-api"
+
+required_tools = [
+    "read_connection_pool",
+    "read_order_requests",
+    "read_pool_wait",
+    "analyze_service_logs",
+]

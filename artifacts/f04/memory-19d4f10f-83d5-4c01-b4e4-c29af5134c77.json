@@ -1,0 +1,64 @@
+{
+  "experiment": "f04_memory_ablation",
+  "evidence_source": "synthetic_replay",
+  "model": "deepseek-flash",
+  "recorded_at": "2026-12-29T13:03:08.414780+00:00",
+  "results": [
+    {
+      "case_id": "M001",
+      "memory_enabled": false,
+      "memory_count": 0,
+      "expected_confirmed": true,
+      "confirmed": false,
+      "status": "partial",
+      "model_calls": 6,
+      "tool_reads": 4,
+      "elapsed_seconds": 6.246123799821362,
+      "policy_reason": null,
+      "merge_issue": "sub_agent_failed",
+      "passed": false
+    },
+    {
+      "case_id": "M001",
+      "memory_enabled": true,
+      "memory_count": 1,
+      "expected_confirmed": true,
+      "confirmed": true,
+      "status": "completed",
+      "model_calls": 6,
+      "tool_reads": 4,
+      "elapsed_seconds": 8.547047200147063,
+      "policy_reason": null,
+      "merge_issue": null,
+      "passed": true
+    },
+    {
+      "case_id": "M002",
+      "memory_enabled": true,
+      "memory_count": 1,
+      "expected_confirmed": false,
+      "confirmed": false,
+      "status": "partial",
+      "model_calls": 4,
+      "tool_reads": 2,
+      "elapsed_seconds": 21.5139604001306,
+      "policy_reason": null,
+      "merge_issue": "sub_agent_failed",
+      "passed": false
+    },
+    {
+      "case_id": "M002",
+      "memory_enabled": false,
+      "memory_count": 0,
+      "expected_confirmed": false,
+      "confirmed": false,
+      "status": "partial",
+      "model_calls": 6,
+      "tool_reads": 4,
+      "elapsed_seconds": 19.38809769996442,
+      "policy_reason": null,
+      "merge_issue": "sub_agent_failed",
+      "passed": false
+    }
+  ]
+}

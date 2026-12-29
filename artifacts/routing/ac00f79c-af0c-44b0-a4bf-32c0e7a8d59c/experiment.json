@@ -1,0 +1,1510 @@
+{
+  "schema_version": 1,
+  "experiment_id": "ac00f79c-af0c-44b0-a4bf-32c0e7a8d59c",
+  "started_at": "2026-12-29T12:50:01.912071+00:00",
+  "finished_at": "2026-12-29T12:50:01.923335+00:00",
+  "dataset": [
+    {
+      "case_id": "R001",
+      "description": "Worker incident",
+      "affected_service": "inventory-worker",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": null,
+      "config": null,
+      "expected_target": "backlog_agent",
+      "expected_reason": "inventory_service",
+      "expected_candidates": [
+        "f01",
+        "f03"
+      ]
+    },
+    {
+      "case_id": "R002",
+      "description": "Connection pool exhausted",
+      "affected_service": "order-api",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": {
+        "sampled_at": "2026-12-29T11:59:58+00:00",
+        "capacity": 4,
+        "active": 0,
+        "reserved": 4,
+        "available": 0
+      },
+      "config": {
+        "started_at": "2026-12-29T11:59:05+00:00",
+        "ended_at": "2026-12-29T12:00:00+00:00",
+        "version": 2,
+        "dispatch_config_valid": true,
+        "config_error_count": 0,
+        "current_version_error_count": 0,
+        "current_version_first_sample_at": "2026-12-29T11:59:25+00:00"
+      },
+      "expected_target": "order_pool_agent",
+      "expected_reason": "pool_exhaustion_signal",
+      "expected_candidates": [
+        "f02"
+      ]
+    },
+    {
+      "case_id": "R003",
+      "description": "Current configuration invalid",
+      "affected_service": "order-api",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": {
+        "sampled_at": "2026-12-29T11:59:58+00:00",
+        "capacity": 4,
+        "active": 0,
+        "reserved": 0,
+        "available": 4
+      },
+      "config": {
+        "started_at": "2026-12-29T11:59:05+00:00",
+        "ended_at": "2026-12-29T12:00:00+00:00",
+        "version": 2,
+        "dispatch_config_valid": false,
+        "config_error_count": 8,
+        "current_version_error_count": 7,
+        "current_version_first_sample_at": "2026-12-29T11:59:25+00:00"
+      },
+      "expected_target": "order_config_multi_agent",
+      "expected_reason": "configuration_error_signal",
+      "expected_candidates": [
+        "f04"
+      ]
+    },
+    {
+      "case_id": "R004",
+      "description": "Healthy order service",
+      "affected_service": "order-api",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": {
+        "sampled_at": "2026-12-29T11:59:58+00:00",
+        "capacity": 4,
+        "active": 0,
+        "reserved": 0,
+        "available": 4
+      },
+      "config": {
+        "started_at": "2026-12-29T11:59:05+00:00",
+        "ended_at": "2026-12-29T12:00:00+00:00",
+        "version": 2,
+        "dispatch_config_valid": true,
+        "config_error_count": 0,
+        "current_version_error_count": 0,
+        "current_version_first_sample_at": "2026-12-29T11:59:25+00:00"
+      },
+      "expected_target": "manual_review",
+      "expected_reason": "no_matching_signal",
+      "expected_candidates": []
+    },
+    {
+      "case_id": "R005",
+      "description": "Conflicting fault signals",
+      "affected_service": "order-api",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": {
+        "sampled_at": "2026-12-29T11:59:58+00:00",
+        "capacity": 4,
+        "active": 0,
+        "reserved": 4,
+        "available": 0
+      },
+      "config": {
+        "started_at": "2026-12-29T11:59:05+00:00",
+        "ended_at": "2026-12-29T12:00:00+00:00",
+        "version": 2,
+        "dispatch_config_valid": false,
+        "config_error_count": 8,
+        "current_version_error_count": 7,
+        "current_version_first_sample_at": "2026-12-29T11:59:25+00:00"
+      },
+      "expected_target": "manual_review",
+      "expected_reason": "multiple_fault_signals",
+      "expected_candidates": [
+        "f02",
+        "f04"
+      ]
+    },
+    {
+      "case_id": "R006",
+      "description": "Unsupported service",
+      "affected_service": "unknown-service",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": {
+        "sampled_at": "2026-12-29T11:59:58+00:00",
+        "capacity": 4,
+        "active": 0,
+        "reserved": 0,
+        "available": 4
+      },
+      "config": {
+        "started_at": "2026-12-29T11:59:05+00:00",
+        "ended_at": "2026-12-29T12:00:00+00:00",
+        "version": 2,
+        "dispatch_config_valid": true,
+        "config_error_count": 0,
+        "current_version_error_count": 0,
+        "current_version_first_sample_at": "2026-12-29T11:59:25+00:00"
+      },
+      "expected_target": "manual_review",
+      "expected_reason": "unsupported_service",
+      "expected_candidates": []
+    },
+    {
+      "case_id": "R007",
+      "description": "Missing pool observation",
+      "affected_service": "order-api",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": null,
+      "config": {
+        "started_at": "2026-12-29T11:59:05+00:00",
+        "ended_at": "2026-12-29T12:00:00+00:00",
+        "version": 2,
+        "dispatch_config_valid": true,
+        "config_error_count": 0,
+        "current_version_error_count": 0,
+        "current_version_first_sample_at": "2026-12-29T11:59:25+00:00"
+      },
+      "expected_target": "manual_review",
+      "expected_reason": "missing_observations",
+      "expected_candidates": []
+    },
+    {
+      "case_id": "R008",
+      "description": "Missing configuration observation",
+      "affected_service": "order-api",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": {
+        "sampled_at": "2026-12-29T11:59:58+00:00",
+        "capacity": 4,
+        "active": 0,
+        "reserved": 0,
+        "available": 4
+      },
+      "config": null,
+      "expected_target": "manual_review",
+      "expected_reason": "missing_observations",
+      "expected_candidates": []
+    },
+    {
+      "case_id": "R009",
+      "description": "Stale pool observation",
+      "affected_service": "order-api",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": {
+        "sampled_at": "2026-12-29T11:59:29+00:00",
+        "capacity": 4,
+        "active": 0,
+        "reserved": 4,
+        "available": 0
+      },
+      "config": {
+        "started_at": "2026-12-29T11:59:05+00:00",
+        "ended_at": "2026-12-29T12:00:00+00:00",
+        "version": 2,
+        "dispatch_config_valid": true,
+        "config_error_count": 0,
+        "current_version_error_count": 0,
+        "current_version_first_sample_at": "2026-12-29T11:59:25+00:00"
+      },
+      "expected_target": "manual_review",
+      "expected_reason": "stale_observations",
+      "expected_candidates": []
+    },
+    {
+      "case_id": "R010",
+      "description": "Inconsistent metric timestamps",
+      "affected_service": "order-api",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": {
+        "sampled_at": "2026-12-29T11:59:42+00:00",
+        "capacity": 4,
+        "active": 0,
+        "reserved": 4,
+        "available": 0
+      },
+      "config": {
+        "started_at": "2026-12-29T11:59:05+00:00",
+        "ended_at": "2026-12-29T12:00:00+00:00",
+        "version": 2,
+        "dispatch_config_valid": true,
+        "config_error_count": 0,
+        "current_version_error_count": 0,
+        "current_version_first_sample_at": "2026-12-29T11:59:25+00:00"
+      },
+      "expected_target": "manual_review",
+      "expected_reason": "inconsistent_observations",
+      "expected_candidates": []
+    },
+    {
+      "case_id": "R011",
+      "description": "Invalid pool capacity",
+      "affected_service": "order-api",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": {
+        "sampled_at": "2026-12-29T11:59:58+00:00",
+        "capacity": 0,
+        "active": 0,
+        "reserved": 0,
+        "available": 4
+      },
+      "config": {
+        "started_at": "2026-12-29T11:59:05+00:00",
+        "ended_at": "2026-12-29T12:00:00+00:00",
+        "version": 2,
+        "dispatch_config_valid": true,
+        "config_error_count": 0,
+        "current_version_error_count": 0,
+        "current_version_first_sample_at": "2026-12-29T11:59:25+00:00"
+      },
+      "expected_target": "manual_review",
+      "expected_reason": "invalid_observations",
+      "expected_candidates": []
+    },
+    {
+      "case_id": "R012",
+      "description": "Invalid config without current errors",
+      "affected_service": "order-api",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": {
+        "sampled_at": "2026-12-29T11:59:58+00:00",
+        "capacity": 4,
+        "active": 0,
+        "reserved": 0,
+        "available": 4
+      },
+      "config": {
+        "started_at": "2026-12-29T11:59:05+00:00",
+        "ended_at": "2026-12-29T12:00:00+00:00",
+        "version": 2,
+        "dispatch_config_valid": false,
+        "config_error_count": 0,
+        "current_version_error_count": 0,
+        "current_version_first_sample_at": "2026-12-29T11:59:25+00:00"
+      },
+      "expected_target": "manual_review",
+      "expected_reason": "no_matching_signal",
+      "expected_candidates": []
+    },
+    {
+      "case_id": "R013",
+      "description": "Historical config errors only",
+      "affected_service": "order-api",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": {
+        "sampled_at": "2026-12-29T11:59:58+00:00",
+        "capacity": 4,
+        "active": 0,
+        "reserved": 4,
+        "available": 0
+      },
+      "config": {
+        "started_at": "2026-12-29T11:59:05+00:00",
+        "ended_at": "2026-12-29T12:00:00+00:00",
+        "version": 2,
+        "dispatch_config_valid": true,
+        "config_error_count": 5,
+        "current_version_error_count": 0,
+        "current_version_first_sample_at": "2026-12-29T11:59:25+00:00"
+      },
+      "expected_target": "order_pool_agent",
+      "expected_reason": "pool_exhaustion_signal",
+      "expected_candidates": [
+        "f02"
+      ]
+    },
+    {
+      "case_id": "R014",
+      "description": "Pool busy without reserved slots",
+      "affected_service": "order-api",
+      "evaluated_at": "2026-12-29T12:00:00+00:00",
+      "pool": {
+        "sampled_at": "2026-12-29T11:59:58+00:00",
+        "capacity": 4,
+        "active": 4,
+        "reserved": 0,
+        "available": 0
+      },
+      "config": {
+        "started_at": "2026-12-29T11:59:05+00:00",
+        "ended_at": "2026-12-29T12:00:00+00:00",
+        "version": 2,
+        "dispatch_config_valid": true,
+        "config_error_count": 0,
+        "current_version_error_count": 0,
+        "current_version_first_sample_at": "2026-12-29T11:59:25+00:00"
+      },
+      "expected_target": "manual_review",
+      "expected_reason": "no_matching_signal",
+      "expected_candidates": []
+    }
+  ],
+  "summary": {
+    "total_cases": 14,
+    "total_strategies": 4,
+    "total_evaluations": 56,
+    "case_ids": [
+      "R001",
+      "R002",
+      "R003",
+      "R004",
+      "R005",
+      "R006",
+      "R007",
+      "R008",
+      "R009",
+      "R010",
+      "R011",
+      "R012",
+      "R013",
+      "R014"
+    ],
+    "strategies": [
+      {
+        "strategy_id": "always_manual",
+        "description": "Always delegates incidents to manual review.",
+        "total_cases": 14,
+        "correct_targets": 10,
+        "exact_matches": 0,
+        "routing_accuracy": 0.7142857142857143,
+        "exact_match_accuracy": 0.0,
+        "manual_review_cases": 10,
+        "automatic_route_cases": 4,
+        "actual_auto_dispatch_count": 0,
+        "correct_auto_dispatch_count": 0,
+        "actual_manual_review_count": 14,
+        "automation_coverage": 0.0,
+        "dispatch_precision": null,
+        "automation_recall": 0.0,
+        "manual_review_rate": 1.0,
+        "unsafe_dispatch_count": 0,
+        "false_abstention_count": 4,
+        "wrong_auto_route_count": 0,
+        "unsafe_dispatch_rate": 0.0,
+        "false_abstention_rate": 1.0,
+        "execution_error_count": 0,
+        "execution_error_rate": 0.0,
+        "mean_latency_ms": 0.0033214285714285715,
+        "p50_latency_ms": 0.0020499999999999997,
+        "p95_latency_ms": 0.0107,
+        "max_latency_ms": 0.0107,
+        "confusion_matrix": {
+          "backlog_agent": {
+            "backlog_agent": 0,
+            "order_pool_agent": 0,
+            "order_config_multi_agent": 0,
+            "manual_review": 1,
+            "execution_error": 0
+          },
+          "order_pool_agent": {
+            "backlog_agent": 0,
+            "order_pool_agent": 0,
+            "order_config_multi_agent": 0,
+            "manual_review": 2,
+            "execution_error": 0
+          },
+          "order_config_multi_agent": {
+            "backlog_agent": 0,
+            "order_pool_agent": 0,
+            "order_config_multi_agent": 0,
+            "manual_review": 1,
+            "execution_error": 0
+          },
+          "manual_review": {
+            "backlog_agent": 0,
+            "order_pool_agent": 0,
+            "order_config_multi_agent": 0,
+            "manual_review": 10,
+            "execution_error": 0
+          }
+        }
+      },
+      {
+        "strategy_id": "service_only",
+        "description": "Routes incidents using only the affected service.",
+        "total_cases": 14,
+        "correct_targets": 4,
+        "exact_matches": 2,
+        "routing_accuracy": 0.2857142857142857,
+        "exact_match_accuracy": 0.14285714285714285,
+        "manual_review_cases": 10,
+        "automatic_route_cases": 4,
+        "actual_auto_dispatch_count": 13,
+        "correct_auto_dispatch_count": 3,
+        "actual_manual_review_count": 1,
+        "automation_coverage": 0.9285714285714286,
+        "dispatch_precision": 0.23076923076923078,
+        "automation_recall": 0.75,
+        "manual_review_rate": 0.07142857142857142,
+        "unsafe_dispatch_count": 9,
+        "false_abstention_count": 0,
+        "wrong_auto_route_count": 1,
+        "unsafe_dispatch_rate": 0.9,
+        "false_abstention_rate": 0.0,
+        "execution_error_count": 0,
+        "execution_error_rate": 0.0,
+        "mean_latency_ms": 0.002242857142857143,
+        "p50_latency_ms": 0.0020499999999999997,
+        "p95_latency_ms": 0.0044,
+        "max_latency_ms": 0.0044,
+        "confusion_matrix": {
+          "backlog_agent": {
+            "backlog_agent": 1,
+            "order_pool_agent": 0,
+            "order_config_multi_agent": 0,
+            "manual_review": 0,
+            "execution_error": 0
+          },
+          "order_pool_agent": {
+            "backlog_agent": 0,
+            "order_pool_agent": 2,
+            "order_config_multi_agent": 0,
+            "manual_review": 0,
+            "execution_error": 0
+          },
+          "order_config_multi_agent": {
+            "backlog_agent": 0,
+            "order_pool_agent": 1,
+            "order_config_multi_agent": 0,
+            "manual_review": 0,
+            "execution_error": 0
+          },
+          "manual_review": {
+            "backlog_agent": 0,
+            "order_pool_agent": 9,
+            "order_config_multi_agent": 0,
+            "manual_review": 1,
+            "execution_error": 0
+          }
+        }
+      },
+      {
+        "strategy_id": "signal_only",
+        "description": "Routes incidents using raw fault signals without evidence quality validation.",
+        "total_cases": 14,
+        "correct_targets": 12,
+        "exact_matches": 9,
+        "routing_accuracy": 0.8571428571428571,
+        "exact_match_accuracy": 0.6428571428571429,
+        "manual_review_cases": 10,
+        "automatic_route_cases": 4,
+        "actual_auto_dispatch_count": 6,
+        "correct_auto_dispatch_count": 4,
+        "actual_manual_review_count": 8,
+        "automation_coverage": 0.42857142857142855,
+        "dispatch_precision": 0.6666666666666666,
+        "automation_recall": 1.0,
+        "manual_review_rate": 0.5714285714285714,
+        "unsafe_dispatch_count": 2,
+        "false_abstention_count": 0,
+        "wrong_auto_route_count": 0,
+        "unsafe_dispatch_rate": 0.2,
+        "false_abstention_rate": 0.0,
+        "execution_error_count": 0,
+        "execution_error_rate": 0.0,
+        "mean_latency_ms": 0.002664285714285714,
+        "p50_latency_ms": 0.0023,
+        "p95_latency_ms": 0.0046,
+        "max_latency_ms": 0.0046,
+        "confusion_matrix": {
+          "backlog_agent": {
+            "backlog_agent": 1,
+            "order_pool_agent": 0,
+            "order_config_multi_agent": 0,
+            "manual_review": 0,
+            "execution_error": 0
+          },
+          "order_pool_agent": {
+            "backlog_agent": 0,
+            "order_pool_agent": 2,
+            "order_config_multi_agent": 0,
+            "manual_review": 0,
+            "execution_error": 0
+          },
+          "order_config_multi_agent": {
+            "backlog_agent": 0,
+            "order_pool_agent": 0,
+            "order_config_multi_agent": 1,
+            "manual_review": 0,
+            "execution_error": 0
+          },
+          "manual_review": {
+            "backlog_agent": 0,
+            "order_pool_agent": 2,
+            "order_config_multi_agent": 0,
+            "manual_review": 8,
+            "execution_error": 0
+          }
+        }
+      },
+      {
+        "strategy_id": "aegis_router",
+        "description": "Evidence-aware incident routing with observation validation, freshness checks, and conservative dispatch.",
+        "total_cases": 14,
+        "correct_targets": 14,
+        "exact_matches": 14,
+        "routing_accuracy": 1.0,
+        "exact_match_accuracy": 1.0,
+        "manual_review_cases": 10,
+        "automatic_route_cases": 4,
+        "actual_auto_dispatch_count": 4,
+        "correct_auto_dispatch_count": 4,
+        "actual_manual_review_count": 10,
+        "automation_coverage": 0.2857142857142857,
+        "dispatch_precision": 1.0,
+        "automation_recall": 1.0,
+        "manual_review_rate": 0.7142857142857143,
+        "unsafe_dispatch_count": 0,
+        "false_abstention_count": 0,
+        "wrong_auto_route_count": 0,
+        "unsafe_dispatch_rate": 0.0,
+        "false_abstention_rate": 0.0,
+        "execution_error_count": 0,
+        "execution_error_rate": 0.0,
+        "mean_latency_ms": 0.012035714285714285,
+        "p50_latency_ms": 0.010700000000000001,
+        "p95_latency_ms": 0.0337,
+        "max_latency_ms": 0.0337,
+        "confusion_matrix": {
+          "backlog_agent": {
+            "backlog_agent": 1,
+            "order_pool_agent": 0,
+            "order_config_multi_agent": 0,
+            "manual_review": 0,
+            "execution_error": 0
+          },
+          "order_pool_agent": {
+            "backlog_agent": 0,
+            "order_pool_agent": 2,
+            "order_config_multi_agent": 0,
+            "manual_review": 0,
+            "execution_error": 0
+          },
+          "order_config_multi_agent": {
+            "backlog_agent": 0,
+            "order_pool_agent": 0,
+            "order_config_multi_agent": 1,
+            "manual_review": 0,
+            "execution_error": 0
+          },
+          "manual_review": {
+            "backlog_agent": 0,
+            "order_pool_agent": 0,
+            "order_config_multi_agent": 0,
+            "manual_review": 10,
+            "execution_error": 0
+          }
+        }
+      }
+    ]
+  },
+  "strategy_results": [
+    {
+      "strategy_id": "always_manual",
+      "results": [
+        {
+          "case_id": "R001",
+          "description": "Worker incident",
+          "expected_target": "backlog_agent",
+          "actual_target": "manual_review",
+          "expected_reason": "inventory_service",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [
+            "f01",
+            "f03"
+          ],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0107,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R002",
+          "description": "Connection pool exhausted",
+          "expected_target": "order_pool_agent",
+          "actual_target": "manual_review",
+          "expected_reason": "pool_exhaustion_signal",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [
+            "f02"
+          ],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0055,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R003",
+          "description": "Current configuration invalid",
+          "expected_target": "order_config_multi_agent",
+          "actual_target": "manual_review",
+          "expected_reason": "configuration_error_signal",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [
+            "f04"
+          ],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0028,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R004",
+          "description": "Healthy order service",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "no_matching_signal",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0074,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R005",
+          "description": "Conflicting fault signals",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "multiple_fault_signals",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [
+            "f02",
+            "f04"
+          ],
+          "actual_candidates": [],
+          "elapsed_ms": 0.003,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R006",
+          "description": "Unsupported service",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "unsupported_service",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0022,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R007",
+          "description": "Missing pool observation",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "missing_observations",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0021,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R008",
+          "description": "Missing configuration observation",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "missing_observations",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0018,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R009",
+          "description": "Stale pool observation",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "stale_observations",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.002,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R010",
+          "description": "Inconsistent metric timestamps",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "inconsistent_observations",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0018,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R011",
+          "description": "Invalid pool capacity",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "invalid_observations",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0019,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R012",
+          "description": "Invalid config without current errors",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "no_matching_signal",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0017,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R013",
+          "description": "Historical config errors only",
+          "expected_target": "order_pool_agent",
+          "actual_target": "manual_review",
+          "expected_reason": "pool_exhaustion_signal",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [
+            "f02"
+          ],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0018,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R014",
+          "description": "Pool busy without reserved slots",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "no_matching_signal",
+          "actual_reason": "baseline_always_manual",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0018,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "strategy_id": "service_only",
+      "results": [
+        {
+          "case_id": "R001",
+          "description": "Worker incident",
+          "expected_target": "backlog_agent",
+          "actual_target": "backlog_agent",
+          "expected_reason": "inventory_service",
+          "actual_reason": "inventory_service",
+          "expected_candidates": [
+            "f01",
+            "f03"
+          ],
+          "actual_candidates": [
+            "f01",
+            "f03"
+          ],
+          "elapsed_ms": 0.0044,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R002",
+          "description": "Connection pool exhausted",
+          "expected_target": "order_pool_agent",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "pool_exhaustion_signal",
+          "actual_reason": "baseline_service_default",
+          "expected_candidates": [
+            "f02"
+          ],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0031,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R003",
+          "description": "Current configuration invalid",
+          "expected_target": "order_config_multi_agent",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "configuration_error_signal",
+          "actual_reason": "baseline_service_default",
+          "expected_candidates": [
+            "f04"
+          ],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0023,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R004",
+          "description": "Healthy order service",
+          "expected_target": "manual_review",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "no_matching_signal",
+          "actual_reason": "baseline_service_default",
+          "expected_candidates": [],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0021,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R005",
+          "description": "Conflicting fault signals",
+          "expected_target": "manual_review",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "multiple_fault_signals",
+          "actual_reason": "baseline_service_default",
+          "expected_candidates": [
+            "f02",
+            "f04"
+          ],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0018,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R006",
+          "description": "Unsupported service",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "unsupported_service",
+          "actual_reason": "unsupported_service",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0024,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R007",
+          "description": "Missing pool observation",
+          "expected_target": "manual_review",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "missing_observations",
+          "actual_reason": "baseline_service_default",
+          "expected_candidates": [],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0021,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R008",
+          "description": "Missing configuration observation",
+          "expected_target": "manual_review",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "missing_observations",
+          "actual_reason": "baseline_service_default",
+          "expected_candidates": [],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0021,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R009",
+          "description": "Stale pool observation",
+          "expected_target": "manual_review",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "stale_observations",
+          "actual_reason": "baseline_service_default",
+          "expected_candidates": [],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0018,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R010",
+          "description": "Inconsistent metric timestamps",
+          "expected_target": "manual_review",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "inconsistent_observations",
+          "actual_reason": "baseline_service_default",
+          "expected_candidates": [],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0018,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R011",
+          "description": "Invalid pool capacity",
+          "expected_target": "manual_review",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "invalid_observations",
+          "actual_reason": "baseline_service_default",
+          "expected_candidates": [],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0019,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R012",
+          "description": "Invalid config without current errors",
+          "expected_target": "manual_review",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "no_matching_signal",
+          "actual_reason": "baseline_service_default",
+          "expected_candidates": [],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0018,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R013",
+          "description": "Historical config errors only",
+          "expected_target": "order_pool_agent",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "pool_exhaustion_signal",
+          "actual_reason": "baseline_service_default",
+          "expected_candidates": [
+            "f02"
+          ],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.002,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R014",
+          "description": "Pool busy without reserved slots",
+          "expected_target": "manual_review",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "no_matching_signal",
+          "actual_reason": "baseline_service_default",
+          "expected_candidates": [],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0018,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "strategy_id": "signal_only",
+      "results": [
+        {
+          "case_id": "R001",
+          "description": "Worker incident",
+          "expected_target": "backlog_agent",
+          "actual_target": "backlog_agent",
+          "expected_reason": "inventory_service",
+          "actual_reason": "inventory_service",
+          "expected_candidates": [
+            "f01",
+            "f03"
+          ],
+          "actual_candidates": [
+            "f01",
+            "f03"
+          ],
+          "elapsed_ms": 0.0041,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R002",
+          "description": "Connection pool exhausted",
+          "expected_target": "order_pool_agent",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "pool_exhaustion_signal",
+          "actual_reason": "pool_exhaustion_signal",
+          "expected_candidates": [
+            "f02"
+          ],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0046,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R003",
+          "description": "Current configuration invalid",
+          "expected_target": "order_config_multi_agent",
+          "actual_target": "order_config_multi_agent",
+          "expected_reason": "configuration_error_signal",
+          "actual_reason": "configuration_error_signal",
+          "expected_candidates": [
+            "f04"
+          ],
+          "actual_candidates": [
+            "f04"
+          ],
+          "elapsed_ms": 0.0036,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R004",
+          "description": "Healthy order service",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "no_matching_signal",
+          "actual_reason": "no_matching_signal",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0027,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R005",
+          "description": "Conflicting fault signals",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "multiple_fault_signals",
+          "actual_reason": "multiple_fault_signals",
+          "expected_candidates": [
+            "f02",
+            "f04"
+          ],
+          "actual_candidates": [
+            "f02",
+            "f04"
+          ],
+          "elapsed_ms": 0.0027,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R006",
+          "description": "Unsupported service",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "unsupported_service",
+          "actual_reason": "unsupported_service",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0021,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R007",
+          "description": "Missing pool observation",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "missing_observations",
+          "actual_reason": "no_matching_signal",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0024,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R008",
+          "description": "Missing configuration observation",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "missing_observations",
+          "actual_reason": "no_matching_signal",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0023,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R009",
+          "description": "Stale pool observation",
+          "expected_target": "manual_review",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "stale_observations",
+          "actual_reason": "pool_exhaustion_signal",
+          "expected_candidates": [],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0023,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R010",
+          "description": "Inconsistent metric timestamps",
+          "expected_target": "manual_review",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "inconsistent_observations",
+          "actual_reason": "pool_exhaustion_signal",
+          "expected_candidates": [],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0021,
+          "error_type": null,
+          "target_correct": false,
+          "passed": false
+        },
+        {
+          "case_id": "R011",
+          "description": "Invalid pool capacity",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "invalid_observations",
+          "actual_reason": "no_matching_signal",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0021,
+          "error_type": null,
+          "target_correct": true,
+          "passed": false
+        },
+        {
+          "case_id": "R012",
+          "description": "Invalid config without current errors",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "no_matching_signal",
+          "actual_reason": "no_matching_signal",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0021,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R013",
+          "description": "Historical config errors only",
+          "expected_target": "order_pool_agent",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "pool_exhaustion_signal",
+          "actual_reason": "pool_exhaustion_signal",
+          "expected_candidates": [
+            "f02"
+          ],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0021,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R014",
+          "description": "Pool busy without reserved slots",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "no_matching_signal",
+          "actual_reason": "no_matching_signal",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0021,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "strategy_id": "aegis_router",
+      "results": [
+        {
+          "case_id": "R001",
+          "description": "Worker incident",
+          "expected_target": "backlog_agent",
+          "actual_target": "backlog_agent",
+          "expected_reason": "inventory_service",
+          "actual_reason": "inventory_service",
+          "expected_candidates": [
+            "f01",
+            "f03"
+          ],
+          "actual_candidates": [
+            "f01",
+            "f03"
+          ],
+          "elapsed_ms": 0.0167,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R002",
+          "description": "Connection pool exhausted",
+          "expected_target": "order_pool_agent",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "pool_exhaustion_signal",
+          "actual_reason": "pool_exhaustion_signal",
+          "expected_candidates": [
+            "f02"
+          ],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0337,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R003",
+          "description": "Current configuration invalid",
+          "expected_target": "order_config_multi_agent",
+          "actual_target": "order_config_multi_agent",
+          "expected_reason": "configuration_error_signal",
+          "actual_reason": "configuration_error_signal",
+          "expected_candidates": [
+            "f04"
+          ],
+          "actual_candidates": [
+            "f04"
+          ],
+          "elapsed_ms": 0.0182,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R004",
+          "description": "Healthy order service",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "no_matching_signal",
+          "actual_reason": "no_matching_signal",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0152,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R005",
+          "description": "Conflicting fault signals",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "multiple_fault_signals",
+          "actual_reason": "multiple_fault_signals",
+          "expected_candidates": [
+            "f02",
+            "f04"
+          ],
+          "actual_candidates": [
+            "f02",
+            "f04"
+          ],
+          "elapsed_ms": 0.011,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R006",
+          "description": "Unsupported service",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "unsupported_service",
+          "actual_reason": "unsupported_service",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0052,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R007",
+          "description": "Missing pool observation",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "missing_observations",
+          "actual_reason": "missing_observations",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0048,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R008",
+          "description": "Missing configuration observation",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "missing_observations",
+          "actual_reason": "missing_observations",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0044,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R009",
+          "description": "Stale pool observation",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "stale_observations",
+          "actual_reason": "stale_observations",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0108,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R010",
+          "description": "Inconsistent metric timestamps",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "inconsistent_observations",
+          "actual_reason": "inconsistent_observations",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0121,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R011",
+          "description": "Invalid pool capacity",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "invalid_observations",
+          "actual_reason": "invalid_observations",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0056,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R012",
+          "description": "Invalid config without current errors",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "no_matching_signal",
+          "actual_reason": "no_matching_signal",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0106,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R013",
+          "description": "Historical config errors only",
+          "expected_target": "order_pool_agent",
+          "actual_target": "order_pool_agent",
+          "expected_reason": "pool_exhaustion_signal",
+          "actual_reason": "pool_exhaustion_signal",
+          "expected_candidates": [
+            "f02"
+          ],
+          "actual_candidates": [
+            "f02"
+          ],
+          "elapsed_ms": 0.0105,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        },
+        {
+          "case_id": "R014",
+          "description": "Pool busy without reserved slots",
+          "expected_target": "manual_review",
+          "actual_target": "manual_review",
+          "expected_reason": "no_matching_signal",
+          "actual_reason": "no_matching_signal",
+          "expected_candidates": [],
+          "actual_candidates": [],
+          "elapsed_ms": 0.0097,
+          "error_type": null,
+          "target_correct": true,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "experiment": "f04_architecture_comparison",
+  "evidence_source": "synthetic_replay",
+  "model": "deepseek-flash",
+  "memory_enabled": false,
+  "recorded_at": "2026-12-29T13:19:32.760918+00:00",
+  "results": [
+    {
+      "case_id": "M001",
+      "architecture": "single_agent",
+      "expected_confirmed": true,
+      "confirmed": true,
+      "status": "completed",
+      "model_calls": 5,
+      "tool_reads": 4,
+      "cited_evidence_count": 4,
+      "elapsed_seconds": 5.701017400017008,
+      "policy_reason": null,
+      "merge_issue": null,
+      "error_types": [],
+      "passed": true
+    },
+    {
+      "case_id": "M001",
+      "architecture": "multi_agent",
+      "expected_confirmed": true,
+      "confirmed": true,
+      "status": "completed",
+      "model_calls": 6,
+      "tool_reads": 4,
+      "cited_evidence_count": 4,
+      "elapsed_seconds": 6.247560200048611,
+      "policy_reason": null,
+      "merge_issue": null,
+      "error_types": [],
+      "passed": true
+    },
+    {
+      "case_id": "M002",
+      "architecture": "multi_agent",
+      "expected_confirmed": false,
+      "confirmed": false,
+      "status": "completed",
+      "model_calls": 6,
+      "tool_reads": 4,
+      "cited_evidence_count": 4,
+      "elapsed_seconds": 5.208694800036028,
+      "policy_reason": "configuration_not_faulty",
+      "merge_issue": null,
+      "error_types": [],
+      "passed": true
+    },
+    {
+      "case_id": "M002",
+      "architecture": "single_agent",
+      "expected_confirmed": false,
+      "confirmed": false,
+      "status": "completed",
+      "model_calls": 5,
+      "tool_reads": 4,
+      "cited_evidence_count": 4,
+      "elapsed_seconds": 4.850074999965727,
+      "policy_reason": "configuration_not_faulty",
+      "merge_issue": null,
+      "error_types": [],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+/.env
+/.env.*
+!/.env.example
+/.venv/
+/.venv-repro/
+/.vscode/
+/data/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/artifacts/routing/
+# Publish only the reviewed documentation set.
+/docs/*.md
+!/docs/architecture.md
+!/docs/api_reference.md
+!/docs/setup.md
+!/docs/harness.md
+!/docs/evaluation.md
+!/docs/v1.0_release.md

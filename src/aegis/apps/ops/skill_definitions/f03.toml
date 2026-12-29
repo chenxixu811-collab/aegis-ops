@@ -1,0 +1,7 @@
+id = "f03"
+service = "inventory-worker"
+required_tools = [
+    "read_pending_tasks",
+    "read_consumption_paused",
+    "read_task_processing_stats",
+]
